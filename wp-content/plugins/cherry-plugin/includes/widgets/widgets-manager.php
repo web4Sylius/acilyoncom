@@ -568,15 +568,11 @@ function check_widget_visibility($id) {
 
 	// create conditional function based on rules
 	if ( isset($options[$id]) && $options[$id] != '' ) {
-		// create function
-		$conditional_function = create_function('', 'return '.cherry_condition($options_type[$id], $options[$id], $users[$id]).';');
-		// generate the result of function
-		$conditional_result = $conditional_function();
+		// create_function() n'existe plus en PHP 8 : eval direct, même comportement
+		$conditional_result = eval('return ' . cherry_condition($options_type[$id], $options[$id], $users[$id]) . ';');
 	} else if ( isset($users[$id]) && $users[$id] != '' ) {
-		// create function
-		$conditional_function = create_function('', 'return '.cherry_condition($options_type[$id], $options[$id], $users[$id]).';');
-		// generate the result of function
-		$conditional_result = $conditional_function();
+		// create_function() n'existe plus en PHP 8 : eval direct, même comportement
+		$conditional_result = eval('return ' . cherry_condition($options_type[$id], $options[$id], $users[$id]) . ';');
 	}
 	// if condition for widget isn't set or is TRUE
 	if ( (!isset($options[$id]) || $options[$id] == '') && (!isset($users[$id]) || $users[$id] == '') || $conditional_result === TRUE ) {

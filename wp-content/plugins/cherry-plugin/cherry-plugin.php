@@ -18,7 +18,7 @@
 			if ( !function_exists( 'get_plugin_data' ) ) require_once( ABSPATH . 'wp-admin/includes/plugin.php' );
 
 			$upload_dir = wp_upload_dir();
-			$plugin_data = get_plugin_data(plugin_dir_path(__FILE__).'cherry-plugin.php');
+			$plugin_data = get_plugin_data(plugin_dir_path(__FILE__).'cherry-plugin.php', false, false);
 
 			//Cherry plugin constant variables
 			define('CHERRY_PLUGIN_DIR', plugin_dir_path(__FILE__));
@@ -41,11 +41,16 @@
 			// 	define( 'API_URL', esc_url( 'http://updates.cherry.template-help.com/cherrymoto/v3/api/' ) );
 			// }
 
-			load_plugin_textdomain( CHERRY_PLUGIN_DOMAIN, false, dirname( plugin_basename( __FILE__ ) ) . '/'.CHERRY_PLUGIN_DOMAIN_DIR);
-
 			do_action( 'cherry_plugin_settings' );
 		}
 		add_action('plugins_loaded', 'cherry_plugin_settings', 0);
+	};
+// traductions chargées à init (WordPress 6.7+ signale tout chargement plus tôt)
+	if(!function_exists('cherry_plugin_textdomain')){
+		function cherry_plugin_textdomain(){
+			load_plugin_textdomain( CHERRY_PLUGIN_DOMAIN, false, dirname( plugin_basename( __FILE__ ) ) . '/'.CHERRY_PLUGIN_DOMAIN_DIR);
+		}
+		add_action('init', 'cherry_plugin_textdomain', -1);
 	};
 //init plugin
 	if(!function_exists('cherry_plugin_init')){

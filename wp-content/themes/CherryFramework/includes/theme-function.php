@@ -173,7 +173,7 @@ function custom_portfolio_columns( $column, $post_id ) {
 /* Output image */
 /*-----------------------------------------------------------------------------------*/
 if ( !function_exists( 'tz_image' ) ) {
-	function tz_image( $postid = null, $imagesize ) {
+	function tz_image( $postid, $imagesize ) {
 
 		$post_id = ( null === $postid ) ? get_the_ID() : $postid;
 
